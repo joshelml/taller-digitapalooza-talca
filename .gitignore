@@ -1,0 +1,20 @@
+# ============================================================
+# .gitignore — Lo que NUNCA se sube al repositorio
+# ============================================================
+
+# Entornos virtuales (la "caja de herramientas" local de cada persona)
+.venv/
+venv/
+
+# Claves secretas (tokens y API keys): JAMÁS se suben a internet
+.env
+
+# Archivos temporales que crea Python solo
+__pycache__/
+*.pyc
+
+# Copias automáticas que guarda Jupyter
+.ipynb_checkpoints/
+
+# Datos descargados al usar los notebooks en Google Colab
+notebooks/datos/

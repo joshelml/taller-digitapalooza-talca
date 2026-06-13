@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Aurora — Ropa y accesorios con historia</title>
+
+  <!-- Tipografías de Google Fonts: Playfair Display (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Nuestra hoja de estilos (los "colores y formas" de la página) -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ============ HERO: la portada con el degradado de aurora ============ -->
+  <header class="hero">
+    <p class="hero-marca">Catálogo online</p>
+    <h1>Tienda Aurora</h1>
+    <p class="eslogan">Ropa y accesorios con historia</p>
+    <p class="actualizacion">
+      27 productos · actualizado el 12 de junio de 2026
+    </p>
+  </header>
+
+  <main>
+    <!-- ============ FILTRO POR CATEGORÍA ============ -->
+    <!-- Cada botón guarda su categoría en data-categoria.
+         El JavaScript del final usa ese dato para mostrar/ocultar tarjetas. -->
+    <nav class="filtro" aria-label="Filtrar productos por categoría">
+      <button class="activo" data-categoria="todas">Todas</button>
+      <button data-categoria="Camisas y Poleras">Camisas y Poleras</button>
+      <button data-categoria="Vestidos">Vestidos</button>
+      <button data-categoria="Zapatillas">Zapatillas</button>
+      <button data-categoria="Zapatos Mujer">Zapatos Mujer</button>
+      <button data-categoria="Carteras y Bolsos">Carteras y Bolsos</button>
+      <button data-categoria="Accesorios">Accesorios</button>
+      <button data-categoria="Relojes">Relojes</button>
+      <button data-categoria="Joyas">Joyas</button>
+    </nav>
+
+    <!-- ============ GRILLA DE PRODUCTOS ============ -->
+    <!-- Este bloque se repite una vez por cada producto del Excel -->
+    <section class="grilla">
+      <article class="tarjeta" data-categoria="Camisas y Poleras">
+        <div class="foto">
+          <img src="imagenes/01_camisa-a-cuadros-azul-y-negro.jpg" alt="Camisa a Cuadros Azul y Negro" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Camisas y Poleras</p>
+          <h2 class="nombre">Camisa a Cuadros Azul y Negro</h2>
+          <p class="precio">$24.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Camisas y Poleras">
+        <div class="foto">
+          <img src="imagenes/02_polera-gamer-negra.jpg" alt="Polera Gamer Negra" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Camisas y Poleras</p>
+          <h2 class="nombre">Polera Gamer Negra</h2>
+          <p class="precio">$23.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Camisas y Poleras">
+        <div class="foto">
+          <img src="imagenes/03_camisa-escocesa-hombre.jpg" alt="Camisa Escocesa Hombre" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Camisas y Poleras</p>
+          <h2 class="nombre">Camisa Escocesa Hombre</h2>
+          <p class="precio">$24.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Camisas y Poleras">
+        <div class="foto">
+          <img src="imagenes/04_camisa-manga-corta-hombre.jpg" alt="Camisa Manga Corta Hombre" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Camisas y Poleras</p>
+          <h2 class="nombre">Camisa Manga Corta Hombre</h2>
+          <p class="precio">$18.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <img src="imagenes/05_vestido-de-gala-negro.jpg" alt="Vestido de Gala Negro" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Vestido de Gala Negro</h2>
+          <p class="precio">$39.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <img src="imagenes/06_corse-de-cuero-con-falda.jpg" alt="Corsé de Cuero con Falda" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Corsé de Cuero con Falda</h2>
+          <p class="precio">$39.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <img src="imagenes/07_corse-con-falda-negra.jpg" alt="Corsé con Falda Negra" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Corsé con Falda Negra</h2>
+          <p class="precio">$39.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <img src="imagenes/08_vestido-corto-estampado.jpg" alt="Vestido Corto Estampado" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Vestido Corto Estampado</h2>
+          <p class="precio">$39.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <!-- El badge aparece SOLO si el stock está bajo el mínimo -->
+          <span class="badge">¡Últimas unidades!</span>
+          <img src="imagenes/09_vestido-azul-casual.jpg" alt="Vestido Azul Casual" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Vestido Azul Casual</h2>
+          <p class="precio">$27.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <img src="imagenes/10_vestido-de-verano.jpg" alt="Vestido de Verano" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Vestido de Verano</h2>
+          <p class="precio">$18.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Vestidos">
+        <div class="foto">
+          <img src="imagenes/11_vestido-gris.jpg" alt="Vestido Gris" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Vestidos</p>
+          <h2 class="nombre">Vestido Gris</h2>
+          <p class="precio">$32.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Zapatillas">
+        <div class="foto">
+          <img src="imagenes/12_zapatillas-nike-air-jordan-rojo-y-negro.jpg" alt="Zapatillas Nike Air Jordan Rojo y Negro" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Zapatillas</p>
+          <h2 class="nombre">Zapatillas Nike Air Jordan Rojo y Negro</h2>
+          <p class="precio">$69.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Zapatillas">
+        <div class="foto">
+          <img src="imagenes/13_zapatillas-nike-deportivas.jpg" alt="Zapatillas Nike Deportivas" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Zapatillas</p>
+          <h2 class="nombre">Zapatillas Nike Deportivas</h2>
+          <p class="precio">$69.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Zapatillas">
+        <div class="foto">
+          <img src="imagenes/14_zapatillas-puma-future-rider.jpg" alt="Zapatillas Puma Future Rider" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Zapatillas</p>
+          <h2 class="nombre">Zapatillas Puma Future Rider</h2>
+          <p class="precio">$69.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Zapatos Mujer">
+        <div class="foto">
+          <!-- El badge aparece SOLO si el stock está bajo el mínimo -->
+          <span class="badge">¡Últimas unidades!</span>
+          <img src="imagenes/15_pantuflas-negro-y-cafe.jpg" alt="Pantuflas Negro y Café" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Zapatos Mujer</p>
+          <h2 class="nombre">Pantuflas Negro y Café</h2>
+          <p class="precio">$19.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Zapatos Mujer">
+        <div class="foto">
+          <img src="imagenes/16_zapatos-de-taco-calvin-klein.jpg" alt="Zapatos de Taco Calvin Klein" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Zapatos Mujer</p>
+          <h2 class="nombre">Zapatos de Taco Calvin Klein</h2>
+          <p class="precio">$49.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Zapatos Mujer">
+        <div class="foto">
+          <!-- El badge aparece SOLO si el stock está bajo el mínimo -->
+          <span class="badge">¡Últimas unidades!</span>
+          <img src="imagenes/17_zapatos-dorados-mujer.jpg" alt="Zapatos Dorados Mujer" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Zapatos Mujer</p>
+          <h2 class="nombre">Zapatos Dorados Mujer</h2>
+          <p class="precio">$46.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Carteras y Bolsos">
+        <div class="foto">
+          <!-- El badge aparece SOLO si el stock está bajo el mínimo -->
+          <span class="badge">¡Últimas unidades!</span>
+          <img src="imagenes/18_cartera-azul.jpg" alt="Cartera Azul" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Carteras y Bolsos</p>
+          <h2 class="nombre">Cartera Azul</h2>
+          <p class="precio">$44.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Carteras y Bolsos">
+        <div class="foto">
+          <img src="imagenes/19_cartera-heshe.jpg" alt="Cartera Heshe" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Carteras y Bolsos</p>
+          <h2 class="nombre">Cartera Heshe</h2>
+          <p class="precio">$44.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Carteras y Bolsos">
+        <div class="foto">
+          <img src="imagenes/20_cartera-prada.jpg" alt="Cartera Prada" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Carteras y Bolsos</p>
+          <h2 class="nombre">Cartera Prada</h2>
+          <p class="precio">$44.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Accesorios">
+        <div class="foto">
+          <img src="imagenes/21_lentes-de-sol-negros.jpg" alt="Lentes de Sol Negros" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Accesorios</p>
+          <h2 class="nombre">Lentes de Sol Negros</h2>
+          <p class="precio">$19.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Accesorios">
+        <div class="foto">
+          <img src="imagenes/22_lentes-de-sol-clasicos.jpg" alt="Lentes de Sol Clásicos" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Accesorios</p>
+          <h2 class="nombre">Lentes de Sol Clásicos</h2>
+          <p class="precio">$19.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Relojes">
+        <div class="foto">
+          <img src="imagenes/23_reloj-correa-de-cuero.jpg" alt="Reloj Correa de Cuero" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Relojes</p>
+          <h2 class="nombre">Reloj Correa de Cuero</h2>
+          <p class="precio">$59.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Relojes">
+        <div class="foto">
+          <img src="imagenes/24_reloj-analogo-clasico.jpg" alt="Reloj Análogo Clásico" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Relojes</p>
+          <h2 class="nombre">Reloj Análogo Clásico</h2>
+          <p class="precio">$59.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Relojes">
+        <div class="foto">
+          <img src="imagenes/25_reloj-acero-mujer.jpg" alt="Reloj Acero Mujer" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Relojes</p>
+          <h2 class="nombre">Reloj Acero Mujer</h2>
+          <p class="precio">$59.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Joyas">
+        <div class="foto">
+          <img src="imagenes/26_aros-verde.jpg" alt="Aros Verde" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Joyas</p>
+          <h2 class="nombre">Aros Verde</h2>
+          <p class="precio">$16.990</p>
+        </div>
+      </article>
+      <article class="tarjeta" data-categoria="Joyas">
+        <div class="foto">
+          <img src="imagenes/27_aros-ovalados-verdes.jpg" alt="Aros Ovalados Verdes" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">Joyas</p>
+          <h2 class="nombre">Aros Ovalados Verdes</h2>
+          <p class="precio">$16.990</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ============ BOTÓN FLOTANTE DE WHATSAPP ============ -->
+  <!-- El número se configura en el bloque CONTACTO de generar_web.py -->
+  <a class="whatsapp" href="https://wa.me/56912345678" target="_blank"
+     rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <!-- El logo de WhatsApp dibujado en SVG (gráfico vectorial), sin descargar nada -->
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <!-- La "ficha" de la tienda: ubicación, redes y contacto.
+       Todos estos datos se editan en el bloque CONTACTO de generar_web.py -->
+  <footer>
+    <div class="footer-columnas">
+      <div>
+        <h3>Tienda Aurora</h3>
+        <p>Ropa y accesorios con historia.</p>
+        <p>📍 1 Oriente 1234, Talca, Región del Maule</p>
+        <p>🕐 Lunes a sábado · 10:00 a 19:00 hrs</p>
+      </div>
+      <div>
+        <h3>Síguenos</h3>
+        <p><a href="https://instagram.com/tienda.aurora" target="_blank" rel="noopener">📸 Instagram — @tienda.aurora</a></p>
+        <p><a href="https://wa.me/56912345678" target="_blank" rel="noopener">💬 WhatsApp — +56 9 1234 5678</a></p>
+      </div>
+      <div>
+        <h3>Escríbenos</h3>
+        <p><a href="mailto:hola@tiendaaurora.cl">✉️ hola@tiendaaurora.cl</a></p>
+        <p>Respondemos consultas y encargos de lunes a sábado.</p>
+      </div>
+    </div>
+    <div class="footer-linea">
+      <p>Hecho con Python e IA en el taller ✨</p>
+      <p class="nota">
+        Esta página se regenera sola desde <strong>inventario.xlsx</strong>:
+        cambia un precio en la planilla, corre el script y refresca el navegador.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ============ FILTRO POR CATEGORÍA (JavaScript básico) ============
+    // JavaScript es el lenguaje que vive DENTRO del navegador.
+    // Aquí solo hace una cosa: mostrar u ocultar tarjetas según el botón.
+
+    // 1. Tomamos todos los botones del filtro y todas las tarjetas.
+    const botones = document.querySelectorAll(".filtro button");
+    const tarjetas = document.querySelectorAll(".tarjeta");
+
+    // 2. A cada botón le decimos qué hacer cuando alguien le hace clic.
+    botones.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        // Leemos la categoría que el botón trae en su atributo data-categoria
+        const elegida = boton.dataset.categoria;
+
+        // Marcamos visualmente cuál botón quedó activo
+        botones.forEach(function (b) { b.classList.remove("activo"); });
+        boton.classList.add("activo");
+
+        // 3. Recorremos las tarjetas: si su data-categoria coincide con la
+        //    elegida (o si se eligió "todas"), se muestra; si no, se oculta.
+        tarjetas.forEach(function (tarjeta) {
+          if (elegida === "todas" || tarjeta.dataset.categoria === elegida) {
+            tarjeta.style.display = "";      // mostrar
+          } else {
+            tarjeta.style.display = "none";  // ocultar
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

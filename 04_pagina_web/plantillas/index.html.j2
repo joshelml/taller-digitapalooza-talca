@@ -1,0 +1,143 @@
+{# ============================================================
+   PLANTILLA index.html.j2 — el "molde" de la página
+   ============================================================
+   Una plantilla es un molde HTML con HUECOS que Python rellena:
+     - {{ algo }}            → un hueco: aquí va un dato real
+     - {% for ... %}         → repite un bloque por cada producto
+     - {% if ... %}          → muestra algo solo si se cumple una condición
+   Este comentario de plantilla desaparece del HTML final.
+   ============================================================ #}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Aurora — Ropa y accesorios con historia</title>
+
+  <!-- Tipografías de Google Fonts: Playfair Display (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Nuestra hoja de estilos (los "colores y formas" de la página) -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ============ HERO: la portada con el degradado de aurora ============ -->
+  <header class="hero">
+    <p class="hero-marca">Catálogo online</p>
+    <h1>Tienda Aurora</h1>
+    <p class="eslogan">Ropa y accesorios con historia</p>
+    <p class="actualizacion">
+      {{ productos|length }} productos · actualizado el {{ fecha_actualizacion }}
+    </p>
+  </header>
+
+  <main>
+    <!-- ============ FILTRO POR CATEGORÍA ============ -->
+    <!-- Cada botón guarda su categoría en data-categoria.
+         El JavaScript del final usa ese dato para mostrar/ocultar tarjetas. -->
+    <nav class="filtro" aria-label="Filtrar productos por categoría">
+      <button class="activo" data-categoria="todas">Todas</button>
+      {% for categoria in categorias %}
+      <button data-categoria="{{ categoria }}">{{ categoria }}</button>
+      {% endfor %}
+    </nav>
+
+    <!-- ============ GRILLA DE PRODUCTOS ============ -->
+    <!-- Este bloque se repite una vez por cada producto del Excel -->
+    <section class="grilla">
+      {% for p in productos %}
+      <article class="tarjeta" data-categoria="{{ p.categoria }}">
+        <div class="foto">
+          {% if p.stock_bajo %}
+          <!-- El badge aparece SOLO si el stock está bajo el mínimo -->
+          <span class="badge">¡Últimas unidades!</span>
+          {% endif %}
+          <img src="{{ p.imagen }}" alt="{{ p.nombre }}" loading="lazy">
+        </div>
+        <div class="info">
+          <p class="categoria">{{ p.categoria }}</p>
+          <h2 class="nombre">{{ p.nombre }}</h2>
+          <p class="precio">{{ p.precio }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <!-- ============ BOTÓN FLOTANTE DE WHATSAPP ============ -->
+  <!-- El número se configura en el bloque CONTACTO de generar_web.py -->
+  <a class="whatsapp" href="{{ contacto.whatsapp_url }}" target="_blank"
+     rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <!-- El logo de WhatsApp dibujado en SVG (gráfico vectorial), sin descargar nada -->
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ============ PIE DE PÁGINA ============ -->
+  <!-- La "ficha" de la tienda: ubicación, redes y contacto.
+       Todos estos datos se editan en el bloque CONTACTO de generar_web.py -->
+  <footer>
+    <div class="footer-columnas">
+      <div>
+        <h3>Tienda Aurora</h3>
+        <p>Ropa y accesorios con historia.</p>
+        <p>📍 {{ contacto.direccion }}</p>
+        <p>🕐 {{ contacto.horario }}</p>
+      </div>
+      <div>
+        <h3>Síguenos</h3>
+        <p><a href="{{ contacto.instagram_url }}" target="_blank" rel="noopener">📸 Instagram — {{ contacto.instagram }}</a></p>
+        <p><a href="{{ contacto.whatsapp_url }}" target="_blank" rel="noopener">💬 WhatsApp — {{ contacto.whatsapp }}</a></p>
+      </div>
+      <div>
+        <h3>Escríbenos</h3>
+        <p><a href="mailto:{{ contacto.correo }}">✉️ {{ contacto.correo }}</a></p>
+        <p>Respondemos consultas y encargos de lunes a sábado.</p>
+      </div>
+    </div>
+    <div class="footer-linea">
+      <p>Hecho con Python e IA en el taller ✨</p>
+      <p class="nota">
+        Esta página se regenera sola desde <strong>inventario.xlsx</strong>:
+        cambia un precio en la planilla, corre el script y refresca el navegador.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ============ FILTRO POR CATEGORÍA (JavaScript básico) ============
+    // JavaScript es el lenguaje que vive DENTRO del navegador.
+    // Aquí solo hace una cosa: mostrar u ocultar tarjetas según el botón.
+
+    // 1. Tomamos todos los botones del filtro y todas las tarjetas.
+    const botones = document.querySelectorAll(".filtro button");
+    const tarjetas = document.querySelectorAll(".tarjeta");
+
+    // 2. A cada botón le decimos qué hacer cuando alguien le hace clic.
+    botones.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        // Leemos la categoría que el botón trae en su atributo data-categoria
+        const elegida = boton.dataset.categoria;
+
+        // Marcamos visualmente cuál botón quedó activo
+        botones.forEach(function (b) { b.classList.remove("activo"); });
+        boton.classList.add("activo");
+
+        // 3. Recorremos las tarjetas: si su data-categoria coincide con la
+        //    elegida (o si se eligió "todas"), se muestra; si no, se oculta.
+        tarjetas.forEach(function (tarjeta) {
+          if (elegida === "todas" || tarjeta.dataset.categoria === elegida) {
+            tarjeta.style.display = "";      // mostrar
+          } else {
+            tarjeta.style.display = "none";  // ocultar
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

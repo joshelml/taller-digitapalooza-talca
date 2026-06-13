@@ -1,0 +1,36 @@
+# ============================================================
+# Dependencias del taller "Introducción a la programación
+# para IA con Python" — Tienda Aurora
+#
+# Instalar todo con:  pip install -r requirements.txt
+# ============================================================
+
+# --- Dashboard y apps web (Plotly Dash) ---
+dash==2.18.2
+dash-bootstrap-components==1.6.0
+gunicorn==23.0.0
+plotly==5.24.1
+
+# --- Datos (planillas y análisis) ---
+pandas==2.2.3
+openpyxl==3.1.5
+
+# --- Bot de Telegram ---
+python-telegram-bot==21.10
+
+# --- Inteligencia Artificial (Google Gemini) ---
+google-generativeai==0.8.3
+
+# --- Utilidades ---
+python-dotenv==1.0.1
+requests==2.32.3
+beautifulsoup4==4.12.3
+jinja2==3.1.4
+pillow==11.0.0
+
+# --- Notebooks (Jupyter) ---
+jupyter==1.1.1
+ipykernel==6.29.5
+
+# --- Presentación (PowerPoint) ---
+python-pptx==1.0.2
